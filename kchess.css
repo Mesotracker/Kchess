@@ -1,0 +1,974 @@
+/* KChess Calc: monochrome e-ink styles. No images, fonts, animation or color. */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111111;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.18);
+}
+
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+button[disabled] {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 12px 24px;
+}
+
+.micro-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #333333;
+}
+
+/* ---------- Header ---------- */
+
+.topbar {
+  display: table;
+  width: 100%;
+  border-bottom: 3px solid #111111;
+  padding: 12px 0 10px;
+}
+
+.brand {
+  display: table-cell;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: inline-block;
+  vertical-align: middle;
+  width: 38px;
+  height: 38px;
+  margin-right: 9px;
+  background: #111111;
+  color: #ffffff;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 38px;
+}
+
+.brand-text {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+.calc-tag {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 2px 5px 2px;
+  border: 2px solid #111111;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  vertical-align: 2px;
+}
+
+.brand-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  color: #444444;
+}
+
+.side-picker {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.side-label {
+  margin-right: 6px;
+}
+
+.seg-btn {
+  display: inline-block;
+  min-width: 66px;
+  height: 44px;
+  margin-left: 4px;
+  padding: 0 9px;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.seg-btn.on {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* ---------- Power levels ---------- */
+
+.levels {
+  padding-top: 10px;
+}
+
+.level-block {
+  margin-top: 4px;
+}
+
+.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  margin: 0;
+}
+
+.grid-table td {
+  padding: 2px;
+  vertical-align: top;
+}
+
+.lvl-btn {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  padding: 3px 0 4px;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  text-align: center;
+}
+
+.lvl-btn .lvl-n {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+.lvl-btn .lvl-elo {
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lvl-btn.on {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* ---------- Calculator screen ---------- */
+
+.calc-screen {
+  margin-top: 12px;
+  border: 3px solid #111111;
+  background: #ffffff;
+}
+
+.screen-bar {
+  display: table;
+  width: 100%;
+  background: #111111;
+  color: #ffffff;
+}
+
+.status-left,
+.status-right {
+  display: table-cell;
+  padding: 8px 10px;
+  vertical-align: middle;
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+}
+
+.status-left {
+  font-weight: 700;
+}
+
+.status-right {
+  text-align: right;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.screen-body {
+  display: table;
+  width: 100%;
+  padding: 12px;
+}
+
+.board-col {
+  display: table-cell;
+  width: 55%;
+  vertical-align: top;
+}
+
+.out-col {
+  display: table-cell;
+  width: 45%;
+  vertical-align: top;
+  padding-left: 14px;
+}
+
+.board {
+  width: 100%;
+  max-width: 336px;
+}
+
+.board-table {
+  width: 100%;
+  margin: 0;
+  border: 2px solid #111111;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: #ffffff;
+}
+
+.board-table th {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: #333333;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.board-table th.coord {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.board-table th.rank {
+  width: 19px;
+  height: auto;
+}
+
+.board-table th.file {
+  height: 17px;
+}
+
+.board-table th.corner {
+  height: 17px;
+}
+
+.board-table td.sq {
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+  color: #111111;
+  text-align: center;
+  vertical-align: middle;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.board-table td.dark {
+  background: #c2c2c2;
+}
+
+.board-table td.light {
+  background: #ffffff;
+}
+
+.board-table td.last {
+  background: #8f8f8f;
+  color: #000000;
+}
+
+.board-table td.check {
+  background: #000000;
+  color: #ffffff;
+}
+
+.board-legend {
+  max-width: 336px;
+  padding-top: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: #444444;
+}
+
+.board-legend span:last-child {
+  float: right;
+}
+
+.bot-output {
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 2px 0 7px;
+  border-bottom: 2px solid #111111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.bot-output.empty {
+  font-weight: 400;
+  color: #777777;
+}
+
+.log-label {
+  margin-top: 9px;
+}
+
+.log-hint {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #555555;
+}
+
+.move-log {
+  height: 177px;
+  margin-top: 3px;
+  padding: 4px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-top: 1px solid #111111;
+  border-bottom: 1px solid #111111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.log-empty {
+  padding: 3px 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #666666;
+}
+
+.log-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.log-num,
+.log-cell {
+  display: table-cell;
+  padding: 0 2px;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.log-num {
+  width: 17%;
+  color: #555555;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.log-cell {
+  width: 41.5%;
+}
+
+.log-cell.bot {
+  font-weight: 700;
+}
+
+.notation-key {
+  padding-top: 5px;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #444444;
+}
+
+/* ---------- Keypad ---------- */
+
+.keypad {
+  margin-top: 12px;
+  padding: 12px;
+  border: 3px solid #111111;
+  background: #ffffff;
+}
+
+.entry-display {
+  padding: 7px 11px 8px;
+  border: 2px solid #111111;
+  background: #f0f0f0;
+}
+
+.entry-top {
+  overflow: hidden;
+  min-height: 11px;
+}
+
+.entry-piece {
+  float: right;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  color: #333333;
+}
+
+.entry-main {
+  min-height: 38px;
+  margin-top: 1px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 38px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.entry-display.locked .caret {
+  visibility: hidden;
+}
+
+.message-row {
+  min-height: 30px;
+  padding: 5px 2px 3px;
+}
+
+.message {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #222222;
+}
+
+.message.error {
+  font-weight: 800;
+  color: #000000;
+}
+
+.candidates {
+  margin: 0 0 7px;
+  padding: 8px 8px 3px;
+  border: 2px solid #111111;
+  background: #ffffff;
+}
+
+.cand-prompt {
+  margin: 0 0 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cand-btn {
+  display: inline-block;
+  min-width: 74px;
+  min-height: 48px;
+  margin: 0 5px 5px 0;
+  padding: 4px 10px 5px;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  text-align: center;
+}
+
+.cand-main {
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.cand-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+.key-block {
+  margin-top: 6px;
+}
+
+.key-block:first-of-type {
+  margin-top: 2px;
+}
+
+.key-btn {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.piece-btn {
+  height: 51px;
+  padding-top: 5px;
+}
+
+.pk-letter {
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pk-name {
+  display: block;
+  margin-top: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.key-btn.on {
+  background: #111111;
+  color: #ffffff;
+}
+
+.act-btn {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  padding: 0 2px;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+}
+
+.act-btn.primary {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* Immediate press feedback only. No transitions or animations on e-ink. */
+.seg-btn:active,
+.seg-btn.on:active,
+.key-btn:active,
+.key-btn.on:active,
+.act-btn:active,
+.act-btn.primary:active,
+.lvl-btn:active,
+.lvl-btn.on:active {
+  background: #555555;
+  color: #ffffff;
+}
+
+.cand-btn:active {
+  background: #111111;
+  color: #ffffff;
+}
+
+button[disabled]:active {
+  background: inherit;
+  color: inherit;
+}
+
+/* ---------- Help ---------- */
+
+.help {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.help b {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.noscript {
+  margin: 16px 0;
+  padding: 10px;
+  border: 2px solid #111111;
+  font-weight: 700;
+}
+
+/* ---------- Compact e-reader screens (about 600-650 CSS px wide) ---------- */
+
+@media (max-width: 650px) {
+  .topbar {
+    padding: 7px 0 6px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    font-size: 22px;
+    line-height: 34px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .brand-sub {
+    margin-top: 3px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .levels {
+    padding-top: 5px;
+  }
+
+  .level-block {
+    margin-top: 2px;
+  }
+
+  .lvl-btn {
+    height: 44px;
+    padding: 2px 0 3px;
+  }
+
+  .lvl-btn .lvl-n {
+    margin-bottom: 1px;
+    font-size: 8px;
+  }
+
+  .lvl-btn .lvl-elo {
+    font-size: 16px;
+  }
+
+  .calc-screen {
+    margin-top: 7px;
+  }
+
+  .status-left,
+  .status-right {
+    padding: 5px 8px;
+  }
+
+  .screen-body {
+    padding: 8px;
+  }
+
+  .board {
+    max-width: 310px;
+  }
+
+  .board-legend {
+    max-width: 310px;
+    padding-top: 3px;
+  }
+
+  .board-table td.sq {
+    height: 32px;
+    font-size: 19px;
+    line-height: 32px;
+  }
+
+  .board-table th.file,
+  .board-table th.corner {
+    height: 14px;
+  }
+
+  .bot-output {
+    min-height: 37px;
+    padding-bottom: 5px;
+    font-size: 28px;
+  }
+
+  .log-label {
+    margin-top: 6px;
+  }
+
+  .move-log {
+    height: 162px;
+  }
+
+  .notation-key {
+    padding-top: 4px;
+  }
+
+  .keypad {
+    margin-top: 7px;
+    padding: 8px;
+  }
+
+  .entry-display {
+    padding: 4px 9px 5px;
+  }
+
+  .entry-main {
+    min-height: 30px;
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .message-row {
+    min-height: 24px;
+    padding: 3px 2px 1px;
+  }
+
+  .message {
+    font-size: 12px;
+  }
+
+  .candidates {
+    margin-bottom: 4px;
+    padding: 5px 6px 0;
+  }
+
+  .cand-prompt {
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+
+  .cand-btn {
+    min-height: 44px;
+    padding: 3px 9px 4px;
+  }
+
+  .cand-main {
+    font-size: 18px;
+  }
+
+  .key-block {
+    margin-top: 3px;
+  }
+
+  .key-block:first-of-type {
+    margin-top: 1px;
+  }
+
+  .key-btn {
+    height: 44px;
+    font-size: 22px;
+  }
+
+  .piece-btn {
+    height: 44px;
+    padding-top: 4px;
+  }
+
+  .pk-letter {
+    font-size: 20px;
+  }
+
+  .pk-name {
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .act-btn {
+    height: 44px;
+  }
+
+  .help {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .help b {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 540px) {
+  .topbar,
+  .brand,
+  .side-picker {
+    display: block;
+    width: auto;
+  }
+
+  .brand {
+    text-align: left;
+  }
+
+  .side-picker {
+    margin-top: 9px;
+    text-align: left;
+  }
+
+  .side-label {
+    display: inline-block;
+    width: 62px;
+  }
+
+  .seg-btn {
+    min-width: 74px;
+    height: 44px;
+  }
+
+  .screen-body,
+  .board-col,
+  .out-col {
+    display: block;
+    width: auto;
+  }
+
+  .board {
+    max-width: 336px;
+    margin: 0 auto;
+  }
+
+  .board-legend {
+    max-width: 336px;
+    margin: 0 auto;
+  }
+
+  .board-table td.sq {
+    height: 36px;
+    font-size: 20px;
+    line-height: 36px;
+  }
+
+  .brand h1 {
+    font-size: 21px;
+  }
+
+  .brand-sub {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .out-col {
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  .move-log {
+    height: 126px;
+  }
+
+  .bot-output {
+    font-size: 28px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .app {
+    padding: 0 8px 20px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .lvl-btn .lvl-elo {
+    font-size: 15px;
+  }
+
+  .status-left,
+  .status-right {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+
+  .keypad {
+    padding: 9px;
+  }
+
+  .act-btn {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .pk-name {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .help {
+    font-size: 12px;
+  }
+
+  .help b {
+    font-size: 12px;
+  }
+}

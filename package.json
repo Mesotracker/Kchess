@@ -1,0 +1,11 @@
+{
+  "name": "kchess-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight calculator-style notation chess for Kindle and Kobo e-readers.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/engine.test.js"
+  }
+}

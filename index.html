@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>KChess Calc</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kchess.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text">
+        <h1>KCHESS <span class="calc-tag">CALC</span></h1>
+        <span class="brand-sub">NOTATION CHESS · E-READER EDITION</span>
+      </span>
+    </div>
+    <div class="side-picker" role="group" aria-label="Play as">
+      <span class="micro-label side-label">PLAY AS</span>
+      <button type="button" class="seg-btn" data-act="side" data-value="0" aria-pressed="true">WHITE</button>
+      <button type="button" class="seg-btn" data-act="side" data-value="8" aria-pressed="false">BLACK</button>
+    </div>
+  </header>
+
+  <section class="levels" aria-label="Bot power level">
+    <div class="micro-label">POWER · TARGET ELO</div>
+    <div id="levels" class="level-block"></div>
+  </section>
+
+  <main class="calc-screen" aria-label="Game display">
+    <div class="screen-bar">
+      <span id="statusText" class="status-left">YOUR MOVE</span>
+      <span id="statusMeta" class="status-right">WHITE · ELO 1000</span>
+    </div>
+    <div class="screen-body">
+      <div class="board-col">
+        <div id="board" class="board" role="img" aria-label="Chess board"></div>
+        <div class="board-legend">
+          <span>WHITE = ABC</span>
+          <span>BLACK = abc</span>
+        </div>
+      </div>
+      <div class="out-col">
+        <div class="micro-label">BOT OUTPUT · FULL NOTATION</div>
+        <div id="botOutput" class="bot-output empty" aria-live="polite">—</div>
+        <div class="micro-label log-label">MOVE LOG <span class="log-hint">· BOLD = BOT</span></div>
+        <div id="moveLog" class="move-log" aria-live="polite" aria-label="Move history"></div>
+        <div class="notation-key">x capture · + check · # mate</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="keypad" aria-label="Move entry">
+    <div id="entryDisplay" class="entry-display">
+      <div class="entry-top">
+        <span class="micro-label">YOUR MOVE</span>
+        <span id="entryPiece" class="entry-piece">PAWN</span>
+      </div>
+      <div class="entry-main" aria-live="polite"><span id="entryText"></span><span id="entryCaret" class="caret" aria-hidden="true">_</span></div>
+    </div>
+
+    <div class="message-row">
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="candidates" class="candidates" aria-live="polite" hidden></div>
+
+    <div id="pieceKeys" class="key-block" role="group" aria-label="Piece buttons"></div>
+    <div id="fileKeys" class="key-block" role="group" aria-label="File buttons a to h"></div>
+    <div id="rankKeys" class="key-block" role="group" aria-label="Rank buttons 1 to 8"></div>
+
+    <div class="key-block" role="group" aria-label="Actions">
+      <table class="grid-table"><tbody><tr>
+        <td><button type="button" class="act-btn" data-act="del" title="Delete the last key">DEL</button></td>
+        <td><button type="button" class="act-btn" data-act="clear" title="Clear the current entry">CLEAR</button></td>
+        <td><button type="button" class="act-btn" data-act="undo" id="undoBtn" title="Take back your last move">UNDO</button></td>
+        <td><button type="button" class="act-btn primary" data-act="new" title="Start a new game">NEW GAME</button></td>
+      </tr></tbody></table>
+    </div>
+  </section>
+
+  <p class="help">
+    Enter a piece and a square. Pawns need only the square: <b>e4</b>, or <b>d5</b> to capture.
+    Pieces: <b>Nf3</b>, <b>Bb5</b>, <b>Qh5</b>. You never need <b>x</b> or <b>+</b>.
+    If two pieces can move to the square, pick the one you mean.
+    To castle, enter <b>Kg1</b> or <b>Kc1</b> (<b>Kg8</b> or <b>Kc8</b> as Black).
+    To promote, enter the square, then pick a piece. Changing side starts a new game.
+  </p>
+
+  <noscript><p class="noscript">KChess Calc needs JavaScript. Turn it on in your browser.</p></noscript>
+</div>
+
+<script src="kchess.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
